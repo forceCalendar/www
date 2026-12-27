@@ -108,7 +108,7 @@ export default function CoreWorkbench() {
   const example = examples[active];
   const ready = result?.example === active;
   return <div className={s.workbench}>
-    <div className={s.workbenchBar}><div className={s.exampleButtons} aria-label="Engine examples">{(Object.keys(examples) as Example[]).map(key => <button type="button" key={key} aria-pressed={key === active} onClick={() => setActive(key)}>{examples[key].label}</button>)}</div><span>Core 2.5.8 / live execution</span></div>
+    <div className={s.workbenchBar}><div className={s.exampleButtons} aria-label="Engine examples">{(Object.keys(examples) as Example[]).map(key => <button type="button" key={key} aria-pressed={key === active} onClick={() => setActive(key)}>{examples[key].label}</button>)}</div><span>Core 2.6.0 / live execution</span></div>
     <div className={s.workbenchGrid}><div className={s.workbenchInput}><CodeBlock flat dense filename={example.filename} code={example.code} /></div><div className={s.workbenchOutput}><span className={s.eyebrow}>Result / synthetic dataset</span><h3>{example.title}</h3><p>{example.description}</p><div className={s.result} aria-live="polite" aria-busy={!ready}>{ready ? result.rows.map(row => <div key={row.key}><span>{row.key}</span><strong>{row.value}</strong></div>) : <p>Loading the engine…</p>}</div><button className={s.runButton} type="button" onClick={() => { setResult(null); setRun(value => value + 1); }}>Run again <span aria-hidden="true">↻</span></button><span className={s.runStatus}>{ready ? result.error ? "Could not run" : "Executed in this browser" : "Waiting for results"}</span></div></div>
   </div>;
 }
